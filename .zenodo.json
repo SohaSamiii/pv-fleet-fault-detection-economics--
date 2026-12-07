@@ -1,0 +1,35 @@
+{
+  "title": "Linking Unsupervised Fleet-Wide Fault Detection to Operational Economics in Utility-Scale Photovoltaic Plants",
+  "upload_type": "software",
+  "description": "<p>Reproducibility code, notebooks, validated synthetic fault injection suite, evaluation audits, and operational economic model for <em>Linking Unsupervised Fleet-Wide Fault Detection to Operational Economics in Utility-Scale Photovoltaic Plants</em>.</p><p>The 9-stage pipeline processes 5-minute AC SCADA telemetry from 112 utility-scale inverters (OpenEI PVDAQ Site 7333, 2018; 104,514 raw timestamps, 5,249,664 tidy daytime inverter-rows) through CT power-bias debiasing, Welford online residualization, Isolation Forest detection, temporal stability filtering, 5-cluster fault taxonomy discovery, physically consistent raw-signal synthetic fault injection (664 events across 5 fault classes), inverter-level Dev/Holdout validation (Holdout Precision = 0.9514, Recall = 0.5849, F1 = 0.7244), and a 205 MW California operational economic and environmental valuation framework featuring episode-based false-alarm costing and break-even analysis.</p>",
+  "creators": [
+    {
+      "name": "Sami, Soha",
+      "affiliation": "Niroo Research Institute"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "version": "1.0.0",
+  "keywords": [
+    "Photovoltaic fault detection",
+    "Utility-scale solar PV",
+    "Unsupervised anomaly detection",
+    "Isolation Forest",
+    "Welford algorithm",
+    "Synthetic fault injection",
+    "Operational economics",
+    "False-alarm cost",
+    "SCADA",
+    "PVDAQ"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://data.openei.org/s3_viewer?bucket=oedi-data-lake&prefix=pvdaq%2F2023-solar-data-prize%2F7333_5_min_OEDI%2Fdata%2F&limit=50",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset",
+      "scheme": "url"
+    }
+  ]
+}

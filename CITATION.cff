@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, reproducibility pipeline, or economic model in your research, please cite it using the metadata below."
+type: software
+title: "Linking Unsupervised Fleet-Wide Fault Detection to Operational Economics in Utility-Scale Photovoltaic Plants"
+version: 1.0.0
+date-released: "2026-12-07"
+license: MIT
+repository-code: "https://github.com/SohaSamiii/pv-fleet-fault-detection-economics"
+url: "https://github.com/SohaSamiii/pv-fleet-fault-detection-economics"
+authors:
+  - family-names: "Sami"
+    given-names: "Soha"
+    affiliation: "Niroo Research Institute"
+keywords:
+  - "photovoltaic fault detection"
+  - "unsupervised anomaly detection"
+  - "Isolation Forest"
+  - "Welford online statistics"
+  - "SCADA telemetry"
+  - "utility-scale solar"
+  - "synthetic fault injection"
+  - "operational economics"
+  - "false-alarm cost"
+  - "PVDAQ"
+abstract: >-
+  An end-to-end 9-stage reproducible pipeline linking unsupervised fleet-wide
+  inverter fault detection (CT power-bias debiasing, single-pass Welford online
+  residualization, Isolation Forest, temporal persistence filtering, episode-level
+  clustering, physically consistent synthetic fault injection, and Dev/Holdout
+  validation) to operational economics, episode-based false-alarm dispatch costing,
+  break-even analysis, and environmental valuation in utility-scale photovoltaic plants.

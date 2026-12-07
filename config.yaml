@@ -1,0 +1,113 @@
+# Centralized Configuration for Steps 1-9
+# Linking Unsupervised Fleet-Wide Fault Detection to Operational Economics
+# in Utility-Scale Photovoltaic Plants
+
+paths:
+  raw_csv: "data/raw/7333_5_min_ac_20180101_20181231.csv"
+  checkpoints_dir: "data/checkpoints"
+  step7_output_dir: "data/checkpoints/step7_v3_output"
+  results_dir: "results"
+
+dataset:
+  site_id: 7333
+  source_url: "https://data.openei.org/s3_viewer?bucket=oedi-data-lake&prefix=pvdaq%2F2023-solar-data-prize%2F7333_5_min_OEDI%2Fdata%2F&limit=50"
+  filename: "7333_5_min_ac_20180101_20181231.csv"
+  time_col: "utc_measured_on"
+  n_inverters: 112
+  fleet_rated_capacity_kw: 257600.0
+  rated_capacity_per_inverter_kw: 2300.0
+  sample_interval_minutes: 5
+
+step1_preprocessing:
+  outage_start: "2018-05-15"
+  outage_end: "2018-06-08"
+  day_power_threshold_kw: 1.0
+  max_missing_rate_day: 0.30
+  features: ["phza-a", "phzb-a", "phzc-a", "phzab-v", "phzbc-v", "phzca-v", "power-kw"]
+
+step2_feature_engineering:
+  stable_power_frac: 0.05
+  winsorize_quantile: 0.995
+  power_curve_n_bins: 40
+  mad_scale_floor_quantile: 0.05
+
+step3_welford_stats:
+  grace_period_days: 45
+  welford_features: ["I_unbalance_pct", "V_unbalance_pct", "peer_ratio"]
+  wstd_floor_quantile: 0.05
+
+step4_isolation_forest:
+  n_estimators: 200
+  contamination: 0.05
+  random_state: 42
+
+step5_stability_filter:
+  min_duration_minutes: 15
+  sample_interval_minutes: 5
+  max_gap_minutes: 5
+
+step6_clustering:
+  k_min: 2
+  k_max: 8
+  selected_k: 5
+  random_state: 42
+
+step7_synthetic_injection:
+  seed: 20260907
+  baseline_mode: "hierarchical"
+  baseline_n_buckets: 40
+  baseline_min_power_frac: 0.05
+  baseline_shrinkage_k: 15.0
+  buffer_minutes_micro: 60
+  buffer_minutes_macro: 90
+  natural_flag_buffer_minutes: 30
+  n_trip: 151
+  n_gradual: 151
+  n_step_imbalance: 151
+  n_oscillating_imbalance: 151
+  n_grid_quality: 60
+
+step8_evaluation:
+  split_seed: 42
+  dev_fraction: 0.70
+  n_dev_inverters: 78
+  n_holdout_inverters: 34
+  sweep_contamination: [0.02, 0.03, 0.05, 0.08, 0.10]
+  sweep_outage_frac: [0.0, 0.01, 0.02, 0.05]
+  sweep_min_duration_minutes: [10, 15, 20, 30, 45]
+  frozen_params:
+    contamination: 0.05
+    outage_frac: 0.01
+    min_duration_minutes: 30
+
+step9_economics:
+  target_plant_capacity_mw: 205.0
+  rated_capacity_per_inverter_mw: 2.3
+  eur_to_usd: 1.08
+  ppa_price_usd_per_mwh: 30.0
+  intervention_effectiveness_beta: 0.50
+  effective_dataset_days: 162.75
+  technician_hourly_eur: 50.0
+  technician_hours_per_visit: 1.0
+  technicians_per_visit: 1
+  logistics_cost_usd_per_visit: 50.0
+  grid_quality_fleet_fraction: 0.70
+  capex_usd_per_w_dc: 1.11
+  fixed_om_usd_per_kw_yr: 8.0
+  annual_ml_system_cost_usd: 0.0
+  power_derate_by_fault:
+    grid_quality: 0.10
+    gradual_degradation: 0.08
+    step_imbalance: 0.20
+    trip: 1.00
+    oscillating_imbalance: 0.15
+  representative_duration_min:
+    grid_quality: 150.0
+    gradual_degradation: 330.0
+    step_imbalance: 210.0
+    trip: 127.5
+    oscillating_imbalance: 360.0
+  wecc_emissions:
+    CO2: {rate_lb_per_mwh: 942.9, social_cost_usd_per_ton: 53.0}
+    SO2: {rate_lb_per_mwh: 0.1, social_cost_usd_per_ton: 1498.34}
+    NOx: {rate_lb_per_mwh: 0.8, social_cost_usd_per_ton: 463.39}
